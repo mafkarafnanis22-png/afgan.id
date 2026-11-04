@@ -43,7 +43,7 @@
     let unsubscribe = null;
 
     let isAdmin = false;
-    const ADMIN_EMAIL = "admin@gmail.com"; // ganti dengan email admin kamu
+    const ADMIN_EMAIL = "afkarafnani57@gmail.com"; 
     const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
     /* ---------- Helpers ---------- */
