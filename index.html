@@ -23,6 +23,10 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/sertif.css">
+    <link rel="stylesheet" href="css/lanyard.css">
+    <link rel="stylesheet" href="css/card.css">
+    <link rel="stylesheet" href="css/PillNav.css">
+    <link rel="stylesheet" href="css/ParticleText.css">
 
     <!-- Favicon tema terang -->
     <link rel="icon" type="image/png" href="assets/icons/logo.gelap.png" media="(prefers-color-scheme: light)">
@@ -57,7 +61,6 @@
                 <ul class="navbar__menu" id="nav-menu" role="menubar">
                     <li role="none"><a href="#home" class="navbar__link active" role="menuitem">Home</a></li>
                     <li role="none"><a href="#about" class="navbar__link" role="menuitem">About</a></li>
-                    <li role="none"><a href="#award" class="navbar__link" role="menuitem">Award</a></li>
                     <li role="none"><a href="#projects" class="navbar__link" role="menuitem">Resources</a></li>
                     <li role="none"><a href="#notes" class="navbar__link" role="menuitem">Notes</a></li>
                     <li role="none"><a href="#contact" class="navbar__link" role="menuitem">Contact</a></li>
@@ -93,6 +96,7 @@
     <div class="cursor-ring"></div>
 
     <main>
+
 
         <!-- ==================== HERO ==================== -->
         <section id="home" class="hero" aria-label="Bagian pengenalan">
@@ -152,34 +156,9 @@
                         </a>
                     </div>
                 </div>
-
-                <!-- Kolom kanan: kartu (sekarang DI DALAM container) -->
-                <div class="hero__visual" id="tilt-wrap">
-                    <div class="float-wrap">
-                        <div class="tilt-card" id="tilt-card">
-                            <div class="tilt-card__bar">
-                                <span></span><span></span><span></span>
-                                <em>myprovil.uraex</em>
-                            </div>
-
-                            <div class="tilt-card__photo">
-                                <img src="assets/images/gan.6.jpeg" alt="Foto profil" loading="eager">
-                                <span class="tilt-card__scan" aria-hidden="true"></span>
-                                <span class="tilt-card__glare" aria-hidden="true"></span>
-                            </div>
-
-                            <div class="tilt-card__meta">
-                                <strong>Afgannn</strong>
-                                <span>SMKN 1 BLEGA</span>
-                            </div>
-
-                            <span class="chip chip--a">afgan</span>
-                            <span class="chip chip--b">gan</span>
-                            <span class="chip chip--c">af</span>
-                        </div>
-                    </div>
-                </div>
             </div>
+
+
 
             <!-- ============================================================= -->
 
@@ -187,7 +166,10 @@
                 <span class="hero__scroll-text">Scroll</span>
                 <span class="hero__scroll-icon" aria-hidden="true"></span>
             </a>
+
+            <div id="reactbits-root"></div>
         </section>
+
 
         <!-- ===================================================== -->
         <!-- ===== BAGIAN WIDGET: salin HTML ini (tombol + overlay) ke sebelum </body> ===== -->
@@ -213,12 +195,7 @@
 
                 <div class="about__grid">
                     <div class="about__image-wrapper">
-                        <div class="about__image">
-                            <!-- Ganti src dengan foto profilmu -->
-                            <img src="assets/images/gan.3.jpeg" alt="Foto profil Raka Wijaya" width="400" height="500"
-                                loading="lazy">
-                        </div>
-                        <div class="about__image-decoration" aria-hidden="true"></div>
+                        <div id="reflective-root"></div>
                     </div>
 
                     <div class="about__content">
@@ -387,20 +364,13 @@
                     <h2 id="projects-title" class="section__title">Resources</h2>
                 </header>
 
-                <div class="projects__filters" role="tablist" aria-label="Filter kategori materi">
-                    <button class="projects__filter active" data-filter="all" role="tab"
-                        aria-selected="true">All</button>
-                    <button class="projects__filter" data-filter="autentikasi" role="tab"
-                        aria-selected="false">Autentikasi</button>
-                    <button class="projects__filter" data-filter="database" role="tab"
-                        aria-selected="false">Database</button>
-                    <button class="projects__filter" data-filter="fundamental" role="tab"
-                        aria-selected="false">Fundamental</button>
-                    <button class="projects__filter" data-filter="oop" role="tab" aria-selected="false">OOP</button>
-                    <button class="projects__filter" data-filter="python" role="tab"
-                        aria-selected="false">Python</button>
-                    <button class="projects__filter" data-filter="rest" role="tab" aria-selected="false">REST</button>
+                <div id="projects-filter-root" class="projects__filters-root"></div>
+
+                <div id="projects-empty" class="projects__empty">
+                    <div id="particle-root" class="projects__particle"></div>
+                    <p class="projects__empty-text">Pilih salah satu kategori di atas untuk melihat materinya.</p>
                 </div>
+
 
                 <div class="projects__grid" id="projects-grid">
 
@@ -1148,8 +1118,7 @@
                                 </span>
                                 <div>
                                     <span class="contact__label">WhatsApp</span>
-                                    <a href="https://wa.me/6281334131755" target="_blank" rel="noopener noreferrer">+62
-                                        813-3413-1755</a>
+                                    <a href="https://wa.me/6285337701001" target="_blank" rel="noopener noreferrer">Call me</a>
                                 </div>
                             </li>
                             <li class="contact__item">
@@ -1301,6 +1270,9 @@
     <script src="js/notes.js" defer></script>
     <script src="js/face.js" defer></script>
     <script src="js/sertif.js" defer></script>
+    <script src="js/lanyard.js" defer></script>
+    <script src="js/PillNav.js" defer></script>
+    <script src="js/ParticleText.js" defer></script>
 
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>

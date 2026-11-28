@@ -193,49 +193,48 @@
     };
 
     /* ---------------------------------------------------
-       1. PROJECT FILTER
-       --------------------------------------------------- */
-    const filterButtons = document.querySelectorAll(".projects__filter");
+    1. PROJECT FILTER
+    --------------------------------------------------- */
     const projectCards = document.querySelectorAll(".project-card");
+    const projectsGrid = document.getElementById("projects-grid");
+    const projectsEmpty = document.getElementById("projects-empty");
 
-    if (filterButtons.length && projectCards.length) {
-        filterButtons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const filter = btn.getAttribute("data-filter");
+    // Kondisi awal: semua kartu disembunyikan, hanya teks pembuka yang tampil
+    if (projectsGrid) projectsGrid.style.display = "none";
+    projectCards.forEach((card) => {
+        card.classList.add("is-hidden");
+        card.style.display = "none";
+    });
 
-                // Active state
-                filterButtons.forEach((b) => {
-                    b.classList.remove("active");
-                    b.setAttribute("aria-selected", "false");
+    function applyFilter(filter) {
+        if (projectsEmpty) projectsEmpty.style.display = "none";
+        if (projectsGrid) projectsGrid.style.display = "";
+
+        projectCards.forEach((card) => {
+            const category = card.getAttribute("data-category") || "";
+
+            if (category === filter) {
+                card.classList.remove("is-hidden");
+                card.style.display = "";
+                requestAnimationFrame(() => {
+                    card.classList.add("is-visible");
                 });
-                btn.classList.add("active");
-                btn.setAttribute("aria-selected", "true");
-
-                // Filter cards
-                projectCards.forEach((card) => {
-                    const categories = card.getAttribute("data-category") || "";
-
-                    if (filter === "all" || categories.includes(filter)) {
-                        card.classList.remove("is-hidden");
-                        card.style.display = "";
-                        // Trigger reflow + animation
-                        requestAnimationFrame(() => {
-                            card.classList.add("is-visible");
-                        });
-                    } else {
-                        card.classList.remove("is-visible");
-                        card.classList.add("is-hidden");
-                        // Setelah animasi selesai, sembunyikan
-                        setTimeout(() => {
-                            if (card.classList.contains("is-hidden")) {
-                                card.style.display = "none";
-                            }
-                        }, 350);
+            } else {
+                card.classList.remove("is-visible");
+                card.classList.add("is-hidden");
+                setTimeout(() => {
+                    if (card.classList.contains("is-hidden")) {
+                        card.style.display = "none";
                     }
-                });
-            });
+                }, 350);
+            }
         });
     }
+
+    // Sinyal dari PillNav (React)
+    window.addEventListener("projects:filter", (e) => {
+        applyFilter(e.detail.filter);
+    });
 
     /* ---------------------------------------------------
        2. PROJECT MODAL

@@ -665,6 +665,9 @@ body.nav-open {
 /* -----------------------------------------------------
    8. HERO (base)
    ----------------------------------------------------- */
+/* -----------------------------------------------------
+   8. HERO (base)
+   ----------------------------------------------------- */
 .hero {
     position: relative;
     min-height: 100vh;
@@ -722,18 +725,44 @@ body.nav-open {
     z-index: 1;
     width: 100%;
     max-width: 1400px;
-    /* sama dengan navbar */
     margin-inline: auto;
     padding-inline: 2rem;
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
     gap: 4rem;
+    pointer-events: none;          /* container tidak menghalangi lanyard */
 }
 
 .hero__content {
     max-width: 700px;
     min-width: 0;
+    pointer-events: auto;          /* teks dan tombol tetap bisa diklik */
+}
+
+/* ---------- LANYARD (reactbits) ---------- */
+#reactbits-root {
+    position: absolute;
+    top: 0;                        /* tali mentok ke atas section */
+    bottom: 0;
+    right: max(0px, calc((100% - 1400px) / 2));  /* sejajar dengan kolom kanan container */
+    width: 42%;
+    z-index: 1;
+}
+
+/* Layar kecil: lanyard di atas, teks di bawahnya */
+@media (max-width: 992px) {
+    #reactbits-root {
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 50vh;
+        bottom: auto;
+    }
+
+    .hero .hero__container {
+        padding-top: 45vh;
+    }
 }
 
 .hero__greeting {
@@ -868,260 +897,7 @@ body.nav-open {
     }
 }
 
-/* ============================ HERO GAMBAR ============================= */
 
-/* ============================ HERO GAMBAR ============================= */
-
-.hero__visual {
-    justify-self: end;
-    width: 100%;
-    max-width: 360px;
-    perspective: 1000px;
-}
-
-/* Animasi mengambang dipisah dari tilt agar transform tidak bentrok */
-.float-wrap {
-    animation: cardFloat 6s ease-in-out infinite;
-}
-
-@keyframes cardFloat {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-14px);
-    }
-}
-
-.tilt-card {
-    --rx: 0deg;
-    --ry: 0deg;
-    --gx: 50%;
-    --gy: 50%;
-    position: relative;
-    transform-style: preserve-3d;
-    transform: rotateX(var(--rx)) rotateY(var(--ry));
-    transition: transform 0.15s ease-out;
-    border-radius: 20px;
-    background: rgba(14, 14, 18, 0.92);
-    /* tanpa backdrop-filter agar 3D chip jalan */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-}
-
-.hero__visual:not(:hover) .tilt-card {
-    transition: transform 0.6s var(--ease-out, ease);
-}
-
-.hero__visual:not(:hover) .tilt-card {
-    transition: transform 0.6s var(--ease-out, ease);
-}
-
-/* Bar jendela */
-.tilt-card__bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.tilt-card__bar span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ff5f57;
-}
-
-.tilt-card__bar span:nth-child(2) {
-    background: #febc2e;
-}
-
-.tilt-card__bar span:nth-child(3) {
-    background: #28c840;
-}
-
-.tilt-card__bar em {
-    margin-left: auto;
-    font-style: normal;
-    font-family: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
-    font-size: 0.6875rem;
-    color: var(--color-text-secondary);
-}
-
-/* Foto */
-.tilt-card__photo {
-    position: relative;
-    margin: 0.75rem;
-    aspect-ratio: 4 / 5;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.tilt-card__photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(1) contrast(1.05);
-    transition: filter 0.5s ease, transform 0.6s ease;
-}
-
-.hero__visual:hover .tilt-card__photo img {
-    filter: grayscale(0) contrast(1);
-    transform: scale(1.05);
-}
-
-/* Garis scan yang bergerak turun */
-.tilt-card__scan {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 80px;
-    top: -80px;
-    background: linear-gradient(to bottom, transparent, rgba(182, 242, 60, 0.18), transparent);
-    animation: scan 4s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes scan {
-    to {
-        transform: translateY(calc(100% * 7));
-    }
-}
-
-/* Kilap mengikuti kursor */
-.tilt-card__glare {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.25), transparent 50%);
-    mix-blend-mode: overlay;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-}
-
-.hero__visual:hover .tilt-card__glare {
-    opacity: 1;
-}
-
-/* Meta */
-.tilt-card__meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 0.25rem 1.25rem 1.25rem;
-}
-
-.tilt-card__meta strong {
-    color: var(--color-text);
-    font-size: var(--text-lg);
-}
-
-.tilt-card__meta span {
-    font-family: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
-    font-size: 0.6875rem;
-    color: var(--color-text-secondary);
-}
-
-/* Chip melayang di depan kartu */
-.chip {
-    position: absolute;
-    padding: 0.5rem 0.875rem;
-    border-radius: 9999px;
-    background: rgba(10, 10, 12, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
-    font-size: 0.75rem;
-    color: var(--color-text);
-    white-space: nowrap;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.chip::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: #b6f23c;
-}
-
-.chip--a {
-    top: 18%;
-    left: -12%;
-    transform: translateZ(70px);
-    animation: chipBob 5s ease-in-out infinite;
-}
-
-.chip--b {
-    top: 52%;
-    right: -10%;
-    transform: translateZ(100px);
-    animation: chipBob 6s ease-in-out -2s infinite;
-}
-
-.chip--c {
-    bottom: 12%;
-    left: -6%;
-    transform: translateZ(60px);
-    animation: chipBob 7s ease-in-out -4s infinite;
-}
-
-@keyframes chipBob {
-
-    0%,
-    100% {
-        margin-top: 0;
-    }
-
-    50% {
-        margin-top: -10px;
-    }
-}
-
-/* Hormati preferensi kurangi gerakan */
-@media (prefers-reduced-motion: reduce) {
-
-    .float-wrap,
-    .tilt-card__scan,
-    .chip {
-        animation: none;
-    }
-}
-
-/* Mobile: chip dirapatkan agar tidak keluar layar */
-@media (max-width: 900px) {
-    .hero {
-        padding-top: 6rem;
-    }
-
-    .hero .hero__container {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        padding-inline: 1.25rem;
-    }
-
-    .hero__visual {
-        justify-self: center;
-        max-width: 300px;
-    }
-
-    .chip--a {
-        left: -4%;
-    }
-
-    .chip--b {
-        right: -4%;
-    }
-
-    .chip--c {
-        left: 0;
-    }
-}
 
 /* =====================================================
    HERO INTERACTIVE (PHASE 5)
@@ -1190,33 +966,6 @@ body.nav-open {
     align-items: center;
 }
 
-.about__image-wrapper {
-    position: relative;
-}
-
-.about__image {
-    position: relative;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    background-color: var(--color-bg-card);
-}
-
-.about__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.about__image-decoration {
-    position: absolute;
-    inset: -12px -12px auto auto;
-    width: 100%;
-    height: 100%;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    z-index: -1;
-}
 
 .about__name {
     font-size: var(--text-2xl);
@@ -1386,26 +1135,6 @@ body.nav-open {
 /* -----------------------------------------------------
    12. PROJECTS (base)
    ----------------------------------------------------- */
-.projects__filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-bottom: var(--space-8);
-}
-
-.projects__filter {
-    padding: 0.5rem 1.25rem;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
-    transition:
-        background-color var(--duration-fast) var(--ease-out),
-        border-color var(--duration-fast) var(--ease-out),
-        color var(--duration-fast) var(--ease-out);
-}
-
 .projects__filter:hover {
     border-color: var(--color-border-hover);
     color: var(--color-text);

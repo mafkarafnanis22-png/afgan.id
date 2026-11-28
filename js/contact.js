@@ -173,7 +173,7 @@
        KIRIM KE WHATSAPP
        --------------------------------------------------- */
     function sendToWhatsApp() {
-        const whatsappNumber = "6281334131755";
+        const whatsappNumber = "6285337701001";
 
         const name = nameInput.value.trim();
         const email = emailInput.value.trim();
