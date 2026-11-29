@@ -103,3 +103,606 @@
         display: none !important;
     }
 }
+
+/* =====================================================
+   INTERACTIONS — sage & grafit
+   Taruh di PALING BAWAH style.css (atau muat sebagai
+   file terpisah SETELAH style.css), supaya menang atas
+   aturan lama yang selektornya sama.
+
+   Prinsip:
+   - Feedback lewat perubahan nada warna palet, bukan glow.
+   - Gerak kecil (1–3px), cepat (150–250ms), tanpa memantul.
+   - Klik terasa "ditekan" (turun 1px), bukan membesar.
+   - Efek hover hanya untuk perangkat yang benar-benar punya
+     hover, jadi di HP tidak "menempel" setelah disentuh.
+   ===================================================== */
+
+:root {
+    --ease-press: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Turunan palet untuk keadaan interaksi */
+    --color-primary-pressed: #A3A18D;
+    --color-press: rgba(182, 180, 159, 0.16);
+    --color-focus-ring: rgba(182, 180, 159, 0.22);
+    --color-overlay: rgba(20, 23, 28, 0.72);
+}
+
+/* -----------------------------------------------------
+   1. DASAR: fokus, seleksi, tap
+   ----------------------------------------------------- */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+::selection {
+    background-color: rgba(182, 180, 159, 0.28);
+    color: var(--color-text);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+/* -----------------------------------------------------
+   2. KURSOR CUSTOM — titik + cincin, tanpa glow ungu
+   ----------------------------------------------------- */
+@media (pointer: fine) and (hover: hover) {
+    .cursor-dot {
+        background: var(--color-primary);
+        box-shadow: none;
+        transition:
+            width 0.2s var(--ease-out),
+            height 0.2s var(--ease-out),
+            background-color 0.2s var(--ease-out);
+    }
+
+    .cursor-ring {
+        border: 1px solid rgba(182, 180, 159, 0.4);
+        background-color: transparent;
+        transition:
+            width 0.3s var(--ease-out),
+            height 0.3s var(--ease-out),
+            border-radius 0.3s var(--ease-out),
+            border-color 0.3s var(--ease-out),
+            background-color 0.3s var(--ease-out);
+    }
+
+    /* Di atas elemen yang bisa diklik.
+       Pakai :has() jadi tidak perlu JS; class .hovering lama tetap didukung. */
+    body.hovering .cursor-dot,
+    body:has(a:hover, button:hover, [role="button"]:hover, .project-card:hover, label:hover) .cursor-dot {
+        width: 5px;
+        height: 5px;
+        background: var(--color-text);
+    }
+
+    body.hovering .cursor-ring,
+    body:has(a:hover, button:hover, [role="button"]:hover, .project-card:hover, label:hover) .cursor-ring {
+        width: 52px;
+        height: 52px;
+        border-color: rgba(182, 180, 159, 0.7);
+        background-color: rgba(182, 180, 159, 0.08);
+    }
+
+    /* Di atas kolom ketik: cincin berubah jadi garis tipis seperti caret */
+    body:has(input:hover, textarea:hover) .cursor-ring {
+        width: 3px;
+        height: 28px;
+        border-radius: 2px;
+        border-color: rgba(182, 180, 159, 0.8);
+        background-color: rgba(182, 180, 159, 0.5);
+    }
+
+    /* Saat mouse ditekan di mana saja: cincin mengerut sebentar */
+    html body:active .cursor-ring {
+        width: 28px;
+        height: 28px;
+        background-color: var(--color-press);
+    }
+}
+
+/* -----------------------------------------------------
+   3. EFEK HOVER (hanya perangkat dengan hover)
+   ----------------------------------------------------- */
+@media (hover: hover) {
+
+    /* ----- Tombol ----- */
+    .btn--primary:hover {
+        background-color: var(--color-primary-hover);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .btn--outline:hover {
+        border-color: rgba(182, 180, 159, 0.55);
+        background-color: var(--color-surface-hover);
+        color: var(--color-text);
+        transform: none;
+    }
+
+    /* Ikon panah di dalam tombol bergeser sedikit */
+    .btn svg {
+        transition: transform var(--duration-normal) var(--ease-out);
+    }
+
+    .btn:hover svg {
+        transform: translateX(2px);
+    }
+
+    /* ----- Navbar ----- */
+    .navbar__link:hover {
+        color: var(--color-text);
+        background-color: var(--color-surface-hover);
+    }
+
+    .navbar__cta:hover {
+        background-color: var(--color-primary-hover);
+        transform: none;
+    }
+
+    .navbar__cta svg {
+        transition: transform var(--duration-normal) var(--ease-out);
+    }
+
+    .navbar__cta:hover svg {
+        transform: translate(2px, -2px);
+    }
+
+    /* ----- Ikon sosial, back-to-top, kontrol testimonial ----- */
+    .hero__social-link:hover,
+    .footer__social a:hover,
+    .footer__back-to-top:hover,
+    .testimonials__btn:hover {
+        color: var(--color-text);
+        border-color: var(--color-border-hover);
+        background-color: var(--color-surface-hover);
+        transform: none;
+    }
+
+    .footer__back-to-top svg {
+        transition: transform var(--duration-normal) var(--ease-out);
+    }
+
+    .footer__back-to-top:hover svg {
+        transform: translateY(-2px);
+    }
+
+    .testimonials__dot:hover {
+        background-color: var(--color-text-muted);
+    }
+
+    /* ----- Filter skills & projects ----- */
+    .skills__filter:hover,
+    .projects__filter:hover {
+        border-color: var(--color-border-hover);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .skills__filter.active:hover,
+    .projects__filter.active:hover {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+        color: var(--color-bg);
+    }
+
+    /* ----- Kartu skill ----- */
+    .skill-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--color-border-hover);
+        background-color: var(--color-bg-card-hover);
+        box-shadow: none;
+    }
+
+    .skill-card:hover .skill-card__icon {
+        transform: none;
+        background-color: rgba(182, 180, 159, 0.2);
+    }
+
+    /* ----- Kartu project ----- */
+    .project-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--color-border-hover);
+        background-color: var(--color-bg-card-hover);
+        box-shadow: var(--shadow-md);
+    }
+
+    .project-card:hover .project-card__image img {
+        transform: scale(1.03);
+    }
+
+    .project-card:hover .project-card__title {
+        color: var(--color-primary-hover);
+    }
+
+    .project-card__tech li {
+        transition: background-color var(--duration-fast) var(--ease-out);
+    }
+
+    .project-card:hover .project-card__tech li {
+        background-color: rgba(182, 180, 159, 0.18);
+    }
+
+    /* ----- Link teks: garis bawah tumbuh dari kiri ----- */
+    .footer__nav a:hover,
+    .contact__item a:hover,
+    .project-card__link:hover {
+        color: var(--color-text);
+        background-size: 100% 1px;
+    }
+
+    /* ----- Statistik ----- */
+    .stat-item:hover {
+        transform: none;
+    }
+
+    /* ----- Form ----- */
+    .form-input:hover,
+    .form-textarea:hover {
+        border-color: var(--color-border-hover);
+    }
+
+    /* ----- Modal ----- */
+    .modal__close:hover {
+        background-color: var(--color-surface-hover);
+        color: var(--color-text);
+    }
+}
+
+/* Dasar garis bawah link (di luar media query supaya tidak loncat) */
+.footer__nav a,
+.contact__item a,
+.project-card__link {
+    padding-bottom: 2px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition:
+        color var(--duration-fast) var(--ease-out),
+        background-size var(--duration-normal) var(--ease-out);
+}
+
+/* -----------------------------------------------------
+   4. EFEK TEKAN / KLIK (:active) — berlaku di mouse & sentuh
+   Ditulis setelah blok hover agar menang saat keduanya aktif.
+   ----------------------------------------------------- */
+.btn:active,
+.btn--primary:active,
+.btn--outline:active {
+    transform: translateY(1px) scale(0.98);
+    transition-duration: 80ms;
+}
+
+.btn--primary:active {
+    background-color: var(--color-primary-pressed);
+}
+
+.btn--outline:active {
+    background-color: var(--color-press);
+}
+
+.navbar__cta:active {
+    transform: scale(0.94);
+    background-color: var(--color-primary-pressed);
+    transition-duration: 80ms;
+}
+
+.navbar__link:active {
+    background-color: var(--color-press);
+}
+
+.hero__social-link:active,
+.footer__social a:active,
+.footer__back-to-top:active,
+.testimonials__btn:active,
+.modal__close:active {
+    transform: scale(0.92);
+    background-color: var(--color-press);
+    transition-duration: 80ms;
+}
+
+.skills__filter:active,
+.projects__filter:active {
+    transform: scale(0.97);
+    transition-duration: 80ms;
+}
+
+.skill-card:active {
+    transform: translateY(0);
+    transition-duration: 80ms;
+}
+
+.project-card:active {
+    transform: translateY(-1px);
+    transition-duration: 80ms;
+}
+
+.project-card__view:active {
+    transform: scale(0.97);
+}
+
+/* -----------------------------------------------------
+   5. KOMPONEN YANG WARNANYA MASIH DI LUAR PALET
+   ----------------------------------------------------- */
+
+/* Navbar pil: border putih → sage */
+.navbar__container::before {
+    background-color: rgba(20, 23, 28, 0.72);
+    border-color: var(--color-border);
+}
+
+.navbar.is-scrolled .navbar__container::before {
+    background-color: rgba(20, 23, 28, 0.9);
+}
+
+.navbar__link.active {
+    background-color: var(--color-surface-hover);
+}
+
+.navbar__status-dot {
+    background-color: var(--color-success);
+    box-shadow: none;
+}
+
+/* Overlay & tombol "view" di kartu project */
+.project-card__overlay {
+    background-color: var(--color-overlay);
+}
+
+.project-card__view {
+    color: var(--color-bg);
+}
+
+.project-card__image img {
+    transition-duration: 700ms;
+}
+
+/* Form kontak: ring fokus datar, bukan glow */
+.form-input:focus,
+.form-textarea:focus {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-elevated);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.form-input,
+.form-textarea {
+    transition:
+        border-color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out);
+}
+
+/* Teks laporan status form (nilai RGBA lamanya masih hijau neon/pink) */
+.form-status.is-success {
+    border-color: rgba(143, 174, 134, 0.35);
+}
+
+.form-status.is-error {
+    background-color: rgba(201, 120, 111, 0.1);
+    border-color: rgba(201, 120, 111, 0.35);
+}
+
+/* -----------------------------------------------------
+   6. SECTION NOTES — ungu (#8b5cf6) → sage & grafit
+   ----------------------------------------------------- */
+.notes__list {
+    scrollbar-color: rgba(182, 180, 159, 0.3) transparent;
+}
+
+.notes__list::-webkit-scrollbar-thumb {
+    background: rgba(182, 180, 159, 0.3);
+}
+
+.notes__live-dot {
+    background: var(--color-success);
+    animation: none;
+    box-shadow: none;
+}
+
+.note-card,
+.notes__feed,
+.notes__form-card,
+.notes__insights {
+    border-color: var(--color-border);
+}
+
+.note-card {
+    background: var(--color-bg-card);
+    transition:
+        background-color var(--duration-normal) var(--ease-out),
+        border-color var(--duration-normal) var(--ease-out);
+}
+
+.note-card:hover {
+    background: var(--color-bg-card-hover);
+    border-color: var(--color-border-hover);
+}
+
+.note-card--pinned {
+    border-left-color: var(--color-primary);
+}
+
+.note-card__avatar,
+.reply-item__avatar {
+    background: #37403F;
+    color: var(--color-text);
+}
+
+.reply-item {
+    border-left-color: rgba(182, 180, 159, 0.25);
+}
+
+.note-card__badge {
+    background: #545E56;
+    color: var(--color-text);
+}
+
+.note-card__reply-btn {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    border-color: var(--color-border);
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        transform 80ms var(--ease-press);
+}
+
+.note-card__reply-btn:hover {
+    background: rgba(182, 180, 159, 0.2);
+    border-color: var(--color-border-hover);
+    color: var(--color-primary-hover);
+}
+
+.note-card__reply-btn:active {
+    transform: scale(0.96);
+}
+
+.note-delete-btn:active {
+    transform: scale(0.9);
+}
+
+.notes__replying {
+    background: var(--color-primary-soft);
+    border-color: var(--color-border-hover);
+}
+
+.notes__replying-content,
+.notes__cancel-reply {
+    color: var(--color-primary);
+}
+
+.notes__cancel-reply:hover {
+    background: rgba(182, 180, 159, 0.16);
+}
+
+.notes__form input,
+.notes__form textarea {
+    border-color: var(--color-border);
+    background: var(--color-bg);
+    transition:
+        border-color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.notes__form input:hover,
+.notes__form textarea:hover {
+    border-color: var(--color-border-hover);
+}
+
+.notes__form input:focus,
+.notes__form textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+    background: var(--color-bg-elevated);
+}
+
+.notes__form input[readonly] {
+    color: var(--color-primary);
+}
+
+.admin-toggle {
+    transition:
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        transform 80ms var(--ease-press);
+}
+
+.admin-toggle:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-hover);
+}
+
+.admin-toggle:active {
+    transform: scale(0.96);
+}
+
+.admin-toggle.is-active {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    border-color: var(--color-border-hover);
+}
+
+.admin-dialog input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.note-delete-btn:focus-visible,
+.admin-toggle:focus-visible,
+.admin-dialog__cancel:focus-visible {
+    outline-color: var(--color-primary);
+}
+
+.toast__content {
+    border-color: var(--color-border-hover);
+}
+
+.toast__icon {
+    background: var(--color-success);
+    color: var(--color-bg);
+}
+
+/* Grafik & angka ringkasan */
+.notes__figures>div:first-child dd {
+    color: var(--color-primary);
+}
+
+.chart-area {
+    fill: rgba(182, 180, 159, 0.12);
+}
+
+.chart-line {
+    stroke: var(--color-primary);
+}
+
+.chart-dot {
+    fill: var(--color-text);
+}
+
+/* -----------------------------------------------------
+   7. SCROLL REVEAL — lebih halus, jaraknya lebih pendek
+   ----------------------------------------------------- */
+.reveal {
+    transform: translateY(16px);
+    transition:
+        opacity 0.6s var(--ease-out),
+        transform 0.6s var(--ease-out);
+}
+
+.experience__item.reveal {
+    transform: translateY(16px);
+}
+
+/* -----------------------------------------------------
+   8. HORMATI PENGGUNA YANG MEMATIKAN ANIMASI
+   ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

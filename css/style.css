@@ -7,31 +7,31 @@
    1. CSS VARIABLES
    ----------------------------------------------------- */
 :root {
-    /* ===== Colors ===== */
-    --color-bg: #0a0a0f;
-    --color-bg-elevated: #111118;
-    --color-bg-card: #16161f;
-    --color-bg-card-hover: #1c1c28;
+        /* ===== Colors ===== */
+    --color-bg: #14171C;
+    --color-bg-elevated: #191C21;
+    --color-bg-card: #1D2025;
+    --color-bg-card-hover: #25282D;
 
-    --color-surface: rgba(255, 255, 255, 0.03);
-    --color-surface-hover: rgba(255, 255, 255, 0.06);
-    --color-border: rgba(255, 255, 255, 0.08);
-    --color-border-hover: rgba(255, 255, 255, 0.15);
+    --color-surface: rgba(182, 180, 159, 0.04);
+    --color-surface-hover: rgba(182, 180, 159, 0.08);
+    --color-border: rgba(182, 180, 159, 0.12);
+    --color-border-hover: rgba(182, 180, 159, 0.28);
 
-    --color-text: #f0f0f5;
-    --color-text-secondary: #a0a0b0;
-    --color-text-muted: #6b6b7b;
+    --color-text: #ECEADF;
+    --color-text-secondary: #A3A28F;
+    --color-text-muted: #818576;
 
-    --color-primary: #7c6cff;
-    --color-primary-hover: #9588ff;
-    --color-primary-soft: rgba(124, 108, 255, 0.15);
-    --color-primary-glow: rgba(124, 108, 255, 0.35);
+    --color-primary: #B6B49F;
+    --color-primary-hover: #C9C7B3;
+    --color-primary-soft: rgba(182, 180, 159, 0.12);
+    --color-primary-glow: transparent;
 
-    --color-accent: #00d4aa;
-    --color-accent-soft: rgba(0, 212, 170, 0.12);
+    --color-accent: #818576;
+    --color-accent-soft: rgba(129, 133, 118, 0.15);
 
-    --color-danger: #ff5c7a;
-    --color-success: #00d4aa;
+    --color-danger: #C9786F;
+    --color-success: #8FAE86;
 
     /* ===== Typography ===== */
     --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -102,6 +102,120 @@
     --z-sticky: 200;
     --z-modal: 300;
     --z-preloader: 999;
+}
+
+/* =====================================================
+   THEME OVERRIDE: sage & grafit
+   ===================================================== */
+:root {
+    --shadow-glow: none;
+}
+
+/* Tombol: solid, radius kecil, tanpa glow */
+.btn {
+    border-radius: var(--radius-md);
+}
+
+.btn--primary {
+    color: var(--color-bg);
+    box-shadow: none;
+}
+
+.btn--primary:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.btn--outline:hover {
+    transform: none;
+}
+
+.skills__filter,
+.projects__filter {
+    border-radius: var(--radius-md);
+}
+
+.skills__filter.active,
+.projects__filter.active,
+.project-card__view {
+    color: var(--color-bg);
+}
+
+.project-card__view {
+    border-radius: var(--radius-md);
+}
+
+/* Navbar: tombol panah memakai warna utama */
+.navbar__cta {
+    background-color: var(--color-primary);
+}
+
+.navbar__cta:hover {
+    background-color: var(--color-primary-hover);
+    transform: none;
+}
+
+/* Hilangkan gradien teks dan avatar */
+.preloader__logo,
+.stat-item__number {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--color-text);
+}
+
+.preloader__progress {
+    background: var(--color-primary);
+}
+
+.testimonial-card__avatar {
+    background: #37403F;
+    color: var(--color-text);
+}
+
+/* Hilangkan efek cahaya */
+.hero__orb,
+.hero__mouse-glow,
+.statistics::before {
+    display: none;
+}
+
+.navbar__status-dot {
+    box-shadow: none;
+}
+
+@media (pointer: fine) and (hover: hover) {
+    .cursor-dot {
+        box-shadow: none;
+    }
+}
+
+/* Label kecil: huruf biasa, bukan kapital semua */
+.section__subtitle,
+.hero__greeting,
+.hero__scroll,
+.about__info-label,
+.skill-card__level,
+.contact__label,
+.modal__category {
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+
+/* Hover lebih tenang */
+.skill-card:hover {
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-item:hover,
+.hero__social-link:hover,
+.footer__back-to-top:hover {
+    transform: none;
 }
 
 /* -----------------------------------------------------
@@ -1753,56 +1867,470 @@ body.nav-open {
 }
 
 /* Toast */
+/* =====================================================
+   NOTES - TAMBAHAN & PENGGANTI
+   Hapus blok ".toast" / ".toast__content" / ".toast__icon" /
+   "@keyframes toastIn" yang lama, lalu tempel file ini
+   di paling bawah CSS. Warna tema ungu tetap sama.
+   ===================================================== */
+
+/* ---------- Toast: tengah-atas, di atas semua elemen ---------- */
 .toast {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    z-index: 9999;
-    animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    inset: auto;
+    top: max(1rem, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    z-index: 2147483647;
 }
 
 .toast[hidden] {
     display: none;
 }
 
+.toast.is-visible {
+    animation: toastDrop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .toast__content {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
     background: #18181b;
     border: 1px solid rgba(139, 92, 246, 0.4);
-    color: #fff;
-    padding: 0.9rem 1.35rem;
-    border-radius: 0.9rem;
-    box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.6);
-    font-size: 0.925rem;
+    color: #f4f4f5;
+    padding: 0.75rem 1.15rem 0.75rem 0.9rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+    font-size: 0.9rem;
 }
 
 .toast__icon {
-    width: 24px;
-    height: 24px;
-    background: #22c55e;
-    color: #fff;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.85rem;
+    background: #22c55e;
+    color: #fff;
+    font-size: 0.8rem;
     font-weight: 700;
 }
 
-@keyframes toastIn {
+.toast[data-type="error"] .toast__content {
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.toast[data-type="error"] .toast__icon {
+    background: #ef4444;
+}
+
+@keyframes toastDrop {
     from {
         opacity: 0;
-        transform: translateY(20px) scale(0.95);
+        transform: translateY(-16px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
+/* ---------- Ringkasan: statistik + grafik ---------- */
+.notes__insights {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.7fr) 1.6fr;
+    margin-top: 3rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+.notes__insights+.notes__layout {
+    margin-top: 1.5rem;
+}
+
+.notes__figures {
+    margin: 0;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.notes__figures>div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.notes__figures dt {
+    font-size: 0.9rem;
+    color: #a1a1aa;
+}
+
+.notes__figures dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f4f4f5;
+    font-variant-numeric: tabular-nums;
+}
+
+.notes__figures>div:first-child dd {
+    font-size: 2.2rem;
+    color: #c4b5fd;
+}
+
+.notes__chart {
+    margin: 0;
+    padding: 1.15rem 1.5rem 0.75rem;
+    min-width: 0;
+}
+
+.notes__chart figcaption {
+    font-size: 0.85rem;
+    color: #a1a1aa;
+    margin-bottom: 0.4rem;
+}
+
+.notes__chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chart-grid {
+    stroke: rgba(255, 255, 255, 0.07);
+    stroke-width: 1;
+}
+
+.chart-label {
+    fill: #71717a;
+    font-size: 11px;
+    font-family: inherit;
+}
+
+.chart-area {
+    fill: rgba(139, 92, 246, 0.14);
+}
+
+.chart-line {
+    fill: none;
+    stroke: #8b5cf6;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-dot {
+    fill: #c4b5fd;
+    stroke: #18181b;
+    stroke-width: 2;
+}
+
+.chart-empty {
+    padding: 3rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #71717a;
+}
+
+/* Saat komentar bertambah: garis tergambar ulang sampai titik terakhir */
+.is-grow .chart-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: chartDraw 0.9s ease-out forwards;
+}
+
+.is-grow .chart-area {
+    animation: chartFade 0.9s ease-out;
+}
+
+.is-grow .chart-dot {
+    animation: chartPop 0.5s 0.7s ease-out backwards;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes chartDraw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes chartFade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes chartPop {
+    from {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+
+/* ---------- Header feed & tombol admin ---------- */
+.notes__header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.admin-toggle {
+    font: inherit;
+    font-size: 0.78rem;
+    color: #a1a1aa;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.admin-toggle:hover {
+    color: #fff;
+    border-color: rgba(139, 92, 246, 0.55);
+}
+
+.admin-toggle.is-active {
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(139, 92, 246, 0.45);
+}
+
+/* ---------- Dialog login admin ---------- */
+.admin-dialog {
+    width: min(92vw, 380px);
+    padding: 1.75rem;
+    color: #f4f4f5;
+    background: #141417;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+.admin-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.admin-dialog__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 0.3rem;
+}
+
+.admin-dialog__desc {
+    font-size: 0.875rem;
+    color: #a1a1aa;
+    margin: 0 0 1.25rem;
+}
+
+.admin-dialog label {
+    display: block;
+    font-size: 0.85rem;
+    color: #d4d4d8;
+    margin-bottom: 0.4rem;
+}
+
+.admin-dialog input {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.75rem 0.9rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.7rem;
+}
+
+.admin-dialog input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.admin-dialog__error {
+    margin: -0.25rem 0 1rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 0.6rem;
+}
+
+.admin-dialog__error[hidden] {
+    display: none;
+}
+
+.admin-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.admin-dialog__cancel {
+    font: inherit;
+    font-size: 0.9rem;
+    color: #a1a1aa;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.7rem;
+    padding: 0.6rem 1.1rem;
+    cursor: pointer;
+}
+
+.admin-dialog__cancel:hover {
+    color: #fff;
+}
+
+/* ---------- Dialog admin: tengah layar + kursor normal ---------- */
+.admin-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    width: min(92vw, 400px);
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.admin-dialog[open] {
+    animation: dialogIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Kembalikan kursor bawaan di dalam dialog */
+.admin-dialog,
+.admin-dialog::backdrop,
+.admin-dialog * {
+    cursor: auto !important;
+}
+
+.admin-dialog input {
+    cursor: text !important;
+}
+
+.admin-dialog button {
+    cursor: pointer !important;
+}
+
+.admin-dialog__title {
+    font-size: 1.25rem;
+}
+
+.admin-dialog__desc {
+    margin-bottom: 1.5rem;
+}
+
+.admin-dialog__actions {
+    margin-top: 0.25rem;
+}
+
+.admin-dialog__actions .btn,
+.admin-dialog__cancel {
+    min-width: 100px;
+    justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-dialog[open] {
+        animation: none;
+    }
+}
+
+/* ---------- Penyempurnaan kartu ---------- */
+/* Animasi masuk hanya untuk catatan baru, bukan setiap render */
+.note-card {
+    animation: none;
+}
+
+.note-card.is-new {
+    animation: noteIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reply-item__content {
+    min-width: 0;
+}
+
+.reply-item .note-card__badge {
+    margin-left: 4px;
+}
+
+.notes__form input[readonly] {
+    color: #c4b5fd;
+    cursor: not-allowed;
+}
+
+.notes__empty p {
+    margin: 0;
+}
+
+.note-delete-btn:focus-visible,
+.admin-toggle:focus-visible,
+.admin-dialog__cancel:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .notes__insights {
+        grid-template-columns: 1fr;
+    }
+
+    .notes__figures {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .is-grow .chart-line,
+    .is-grow .chart-area,
+    .is-grow .chart-dot,
+    .toast.is-visible,
+    .note-card.is-new {
+        animation: none;
+    }
+
+    .is-grow .chart-line {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+    }
+}
 /* Responsive */
 @media (max-width: 900px) {
     .notes__layout {
@@ -2648,4 +3176,39 @@ body.nav-open {
 .testimonials__dot:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
+}
+
+
+/*========================= style untuk reactbits nav ============================*/
+.projects__filters-root {
+    display: flex;
+    overflow-x: auto;
+    padding: 0.75rem 0.5rem 1.25rem;
+    margin-bottom: 1rem;
+    scrollbar-width: none;
+}
+
+.projects__filters-root::-webkit-scrollbar {
+    display: none;
+}
+
+.projects__filters-root .pill-nav {
+    margin-inline: auto;
+    max-width: none;
+}
+
+.projects__empty {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+
+.projects__empty-text {
+    opacity: 0.7;
+    margin-top: 0.5rem;
+}
+
+.projects__particle {
+    width: 100%;
+    height: 260px;      /* wajib punya tinggi, kalau tidak canvas tidak muncul */
 }
